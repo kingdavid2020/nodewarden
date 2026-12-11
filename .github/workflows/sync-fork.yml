@@ -1,0 +1,20 @@
+name: Sync Fork
+
+on:
+  schedule:
+    # 每日香港時間凌晨 4:00（UTC 20:00）自動檢查並同步一次
+    - cron: '0 20 * * *'
+  # 允許你隨時喺 Actions 頁面手動撳制測試
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync fork with upstream
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh repo sync "${{ github.repository }}"
